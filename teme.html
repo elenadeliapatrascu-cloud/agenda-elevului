@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Teme - Agenda Elevului</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container brand">
+    <div>
+      <h1>Agenda Elevului</h1>
+      <p>Organizarea temelor</p>
+    </div>
+    <div class="badge">Zi de zi mai bun.</div>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html">Acasă</a>
+    <a href="teme.html" class="active">Teme</a>
+    <a href="gandul-zilei.html">Gândul zilei</a>
+    <a href="sfaturi.html">Sfaturi</a>
+  </div>
+</nav>
+<div class="section-divider"></div>
+<section class="page-hero">
+  <div class="container">
+    <div class="wrap">
+      <h2>📚 Teme</h2>
+      <p>Aici îți organizezi temele și bifezi ce ai terminat. Un pas mic azi = mai puțin stres mâine.</p>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- CARD 3 PASI -->
+  <section class="card">
+    <h3>📌 Cum îți planifici temele (3 pași)</h3>
+    <ol>
+      <li>Notează toate temele primite (fără excepție).</li>
+      <li>Împarte-le pe zile, nu pe “când am chef”.</li>
+      <li>Începe cu cea mai grea/urgentă.</li>
+    </ol>
+  </section>
+
+  <!-- TOP SPLIT: imagine + 2 casete in dreapta -->
+  <section class="top-split">
+    <img class="hero-ill" src="img/teme.svg" alt="Ilustrație pentru Teme">
+
+    <div class="stack">
+      <div class="card">
+        <h3>⏰ Program recomandat</h3>
+        <ul>
+          <li>16:00 – Pauză după școală</li>
+          <li>17:00 – Începe temele (fără telefon)</li>
+          <li>18:30 – Pauză scurtă</li>
+          <li>19:00 – Recapitulare</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>✅ Truc rapid</h3>
+        <p>Alege “tema de 10 minute” pentru început. De obicei, după ce începi, continui mai ușor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST + CALLOUT -->
+  <section class="grid">
+    <div class="card span-12">
+      <h3>🧾 Checklist-ul meu de teme</h3>
+      <p>Bifează ce ai terminat. Se salvează automat.</p>
+
+      <div id="todoList" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
+
+      <div class="actions" style="justify-content:flex-start; margin-top:14px;">
+        <input id="newTask" type="text" placeholder="Adaugă o temă nouă..."
+               style="padding:12px 12px; border-radius:12px; border:1px solid rgba(47,128,237,0.18); width:min(420px, 100%); font-family:inherit;">
+        <button class="btn btn-primary" id="addBtn">Adaugă</button>
+      </div>
+
+      <div class="actions" style="justify-content:flex-start; margin-top:10px;">
+        <button class="btn btn-secondary" id="clearDoneBtn">Șterge bifatele</button>
+        <button class="btn btn-secondary" id="resetBtn">Reset listă</button>
+      </div>
+    </div>
+
+    <div class="card callout callout--blue span-12">
+      <h3 class="callout-title"><span class="sticker">📝</span> Obiectivul meu de azi</h3>
+      <p>Completează pe foaie: <b>„Azi termin ____ și îmi rămâne timp pentru ____.”</b></p>
+      <a class="acasa-btn" href="index.html">Înapoi la Acasă</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p id="paginaCurenta"></p>
+    <p>Agenda Elevului • <span id="anCurent"></span></p>
+  </div>
+</footer>
+
+<script>
+  // footer: pagina + an
+  const pagina = window.location.pathname.split("/").pop();
+  const numePagini = {
+    "index.html": "Acasă",
+    "teme.html": "Teme",
+    "gandul-zilei.html": "Gândul zilei",
+    "sfaturi.html": "Sfaturi"
+  };
+  document.getElementById("paginaCurenta").textContent =
+    "Ești pe pagina: " + (numePagini[pagina] || "Acasă");
+  document.getElementById("anCurent").textContent = new Date().getFullYear();
+
+  // checklist
+  const STORAGE_KEY = "agenda_elevului_teme_v1";
+  const defaultTasks = [
+    { text: "Română – exercițiile 1-3", done: false },
+    { text: "Matematică – 5 probleme", done: false },
+    { text: "Istorie – 1 pagină recapitulare", done: false }
+  ];
+
+  const todoList = document.getElementById("todoList");
+  const newTaskInput = document.getElementById("newTask");
+  const addBtn = document.getElementById("addBtn");
+  const clearDoneBtn = document.getElementById("clearDoneBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  function loadTasks() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [...defaultTasks];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [...defaultTasks];
+      return parsed.map(t => ({ text: String(t.text ?? ""), done: Boolean(t.done) }))
+                   .filter(t => t.text.trim().length > 0);
+    } catch (e) {
+      return [...defaultTasks];
+    }
+  }
+  function saveTasks(tasks) { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+  function render(tasks) {
+    todoList.innerHTML = "";
+    if (tasks.length === 0) {
+      const empty = document.createElement("p");
+      empty.style.color = "var(--muted)";
+      empty.textCo

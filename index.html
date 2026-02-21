@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Agenda Elevului</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container brand">
+    <div>
+      <h1>Agenda Elevului</h1>
+      <p>Zi de zi mai bun.</p>
+    </div>
+    <div class="badge">Organizare • Motivație • Progres</div>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+  <a href="index.html" class="active">Acasă</a>
+    <a href="teme.html">Teme</a>
+    <a href="gandul-zilei.html">Gândul zilei</a>
+    <a href="sfaturi.html">Sfaturi</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section class="hero-split">
+  <div>
+    <div class="hero">
+      <h2>Organizează-ți școala. Organizează-ți viitorul.</h2>
+      <p>Un site pentru elevi care vor să fie mai organizați, mai liniștiți și mai consecvenți.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="teme.html">Încep cu temele</a>
+        <a class="btn btn-secondary" href="gandul-zilei.html">Vreau gândul zilei</a>
+      </div>
+    </div>
+  </div>
+
+  <img class="hero-ill" src="img/acasa.svg" alt="Ilustrație pentru pagina Acasă">
+</section>
+
+  <section class="grid">
+    <div class="card span-4">
+      <h3>📚 Teme</h3>
+      <p>Checklist interactiv care se salvează automat, ca să vezi clar ce ai de făcut.</p>
+      <div class="actions" style="justify-content:flex-start;">
+        <a class="btn btn-secondary" href="teme.html">Deschide</a>
+      </div>
+    </div>
+
+    <div class="card span-4">
+      <h3>🧠 Gândul zilei</h3>
+      <p>Alege ziua săptămânii și primești citat + temă scurtă. Ai și „gând surpriză”.</p>
+      <div class="actions" style="justify-content:flex-start;">
+        <a class="btn btn-secondary" href="gandul-zilei.html">Deschide</a>
+      </div>
+    </div>
+
+    <div class="card span-4">
+      <h3>💡 Sfaturi</h3>
+      <p>Metode simple (Pomodoro, învățare activă) ca să înveți eficient, fără stres.</p>
+      <div class="actions" style="justify-content:flex-start;">
+        <a class="btn btn-secondary" href="sfaturi.html">Deschide</a>
+      </div>
+    </div>
+
+    <div class="card callout callout--green span-12">
+  <h3 class="callout-title"><span class="sticker">🎯</span> Mini-obiectiv</h3>
+  <p><b>Începe azi cu 15 minute.</b> Când începi, devine mai ușor să continui.</p>
+</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p id="paginaCurenta"></p>
+    <p>Agenda Elevului • <span id="anCurent"></span></p>
+  </div>
+</footer>
+<script>
+  const pagina = window.location.pathname.split("/").pop();
+
+  const numePagini = {
+    "index.html": "Acasă",
+    "teme.html": "Teme",
+    "gandul-zilei.html": "Gândul zilei",
+    "sfaturi.html": "Sfaturi"
+  };
+
+  const text = "Ești pe pagina: " + (numePagini[pagina] || "Acasă");
+  document.getElementById("paginaCurenta").textContent = text;
+
+  // anul automat
+  document.getElementById("anCurent").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Sfaturi - Agenda Elevului</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container brand">
+    <div>
+      <h1>Agenda Elevului</h1>
+      <p>Sfaturi pentru învățare eficientă</p>
+    </div>
+    <div class="badge">Metode simple • Rezultate reale</div>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html">Acasă</a>
+    <a href="teme.html">Teme</a>
+    <a href="gandul-zilei.html">Gândul zilei</a>
+    <a href="sfaturi.html" class="active">Sfaturi</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section class="hero-split">
+  <div class="hero">
+    <h2>Învață mai bine, nu mai mult</h2>
+    <p>Aici găsești câteva metode ușoare pe care le poți aplica imediat.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="teme.html">Merg la checklist</a>
+      <a class="btn btn-secondary" href="index.html">Înapoi la Acasă</a>
+    </div>
+  </div>
+
+  <img class="hero-ill" src="img/sfaturi.svg" alt="Ilustrație pentru Sfaturi">
+</section>
+
+
+  <section class="grid">
+    <div class="card span-6">
+      <h3>🍅 Metoda Pomodoro</h3>
+      <p>25 minute învățat + 5 minute pauză. După 4 runde, pauză mai lungă.</p>
+      <ul>
+        <li>Setează un timer.</li>
+        <li>Fără notificări.</li>
+        <li>În pauză: apă, întins, 2-3 pași.</li>
+      </ul>
+    </div>
+
+    <div class="card span-6">
+      <h3>📵 Elimină distragerile</h3>
+      <p>Telefonul e “gaură neagră” de timp. Fă-l mai greu de accesat.</p>
+      <ul>
+        <li>Mod silențios / avion.</li>
+        <li>Telefonul în altă cameră.</li>
+        <li>O singură filă deschisă la PC.</li>
+      </ul>
+    </div>
+
+    <div class="card span-6">
+      <h3>📝 Învață activ</h3>
+      <p>Nu reciti pasiv. Creează ceva: schemă, rezumat, exemple.</p>
+      <ul>
+        <li>Explică lecția cu voce tare.</li>
+        <li>Fă 5 întrebări pentru tine.</li>
+        <li>Scrie 3 idei-cheie.</li>
+      </ul>
+    </div>
+
+    <div class="card span-6">
+      <h3>😴 Odihna contează</h3>
+      <p>Somnul fixează informația. Oboseala “fură” atenția și memoria.</p>
+      <ul>
+        <li>Încearcă o oră constantă de culcare.</li>
+        <li>Evită ecranul înainte de somn.</li>
+        <li>Pregătește ghiozdanul seara.</li>
+      </ul>
+    </div>
+
+    <div class="card callout callout--green span-12">
+  <h3 class="callout-title"><span class="sticker">✅</span> Mini-plan de azi (5 minute)</h3>
+  <p>1) Alege o materie • 2) 15 minute Pomodoro • 3) Scrie 3 idei • 4) Bifează în “Teme”.</p>
+  <a class="acasa-btn" href="index.html">Înapoi la Acasă</a>
+</div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p id="paginaCurenta"></p>
+    <p>Agenda Elevului • <span id="anCurent"></span></p>
+  </div>
+</footer>
+<script>
+  const pagina = window.location.pathname.split("/").pop();
+
+  const numePagini = {
+    "index.html": "Acasă",
+    "teme.html": "Teme",
+    "gandul-zilei.html": "Gândul zilei",
+    "sfaturi.html": "Sfaturi"
+  };
+
+  const text = "Ești pe pagina: " + (numePagini[pagina] || "Acasă");
+  document.getElementById("paginaCurenta").textContent = text;
+
+  // anul automat
+  document.getElementById("anCurent").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

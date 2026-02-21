@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Gândul zilei - Agenda Elevului</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=3">
+
+</head>
+<body>
+
+<header>
+  <div class="container brand">
+    <div>
+      <h1>Agenda Elevului</h1>
+      <p>Gândul zilei</p>
+    </div>
+    <div class="badge">Zi de zi mai bun.</div>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html">Acasă</a>
+    <a href="teme.html">Teme</a>
+   <a href="gandul-zilei.html" class="active">Gândul zilei</a>
+    <a href="sfaturi.html">Sfaturi</a>
+  </div>
+</nav>
+<div class="section-divider"></div>
+<section class="page-hero">
+  <div class="container">
+    <div class="wrap">
+      <h2>💭 Gândul zilei</h2>
+      <p>Alege ziua săptămânii pentru un citat + o temă scurtă. Sau apasă „Gând nou” pentru surpriză.</p>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- GAND GENERAL (ramane mereu sus) -->
+ <section class="gand-top">
+
+  <!-- stanga: gand general -->
+  <div class="card">
+    <h3>🌱 Gând general</h3>
+    <p><b>Întrebarea mea de bază:</b> Dacă aș face azi un singur lucru care să mă apropie de obiectivele mele, care ar fi acela?</p>
+  </div>
+
+  <!-- dreapta: imagine -->
+  <img class="hero-ill" src="img/gand.svg" alt="Ilustrație gânduri">
+
+</section>
+
+
+  <!-- BUTOANE ZILE -->
+  <section class="card">
+    <h3>📅 Alege ziua săptămânii</h3>
+    <div class="day-row" id="dayRow">
+      <button class="day-btn" data-day="luni">Luni</button>
+      <button class="day-btn" data-day="marti">Marți</button>
+      <button class="day-btn" data-day="miercuri">Miercuri</button>
+      <button class="day-btn" data-day="joi">Joi</button>
+      <button class="day-btn" data-day="vineri">Vineri</button>
+      <button class="day-btn" data-day="sambata">Sâmbătă</button>
+      <button class="day-btn" data-day="duminica">Duminică</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="surpriseBtn">🎲 Gând nou (surpriză)</button>
+      <a class="btn btn-secondary" href="index.html">Înapoi la Acasă</a>
+    </div>
+  </section>
+
+  <!-- CONTINUTUL ZILEI -->
+  <section class="grid">
+    <div class="card span-6">
+      <h3>✨ Citat / gând</h3>
+      <p id="quote">Alege o zi sau apasă „Gând nou”.</p>
+    </div>
+
+    <div class="card span-6">
+      <h3>🧠 Tema de azi (pe foaie)</h3>
+      <p id="task">Vei vedea aici o temă scurtă: scris, desen, listă.</p>
+    </div>
+
+    <div class="card callout callout--mint span-12">
+  <h3 class="callout-title"><span class="sticker">📌</span> Mini-reflecție</h3>
+  <p id="reflect">Completează: „Azi fac un pas mic, dar real, prin…”.</p>
+</div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p id="paginaCurenta"></p>
+    <p>Agenda Elevului • <span id="anCurent"></span></p>
+  </div>
+</footer>
+
+<script>
+  const dayData = {
+    luni: {
+      quote: "„Începutul bun e jumătate din drum.”",
+      task: "Scrie pe foaie 3 obiective mici pentru săptămâna asta. Alege unul pe care îl faci azi.",
+      reflect: "Ce pot face azi ca mâine să-mi fie puțin mai ușor?"
+    },
+    marti: {
+      quote: "„Constanța bate talentul când talentul nu e constant.”",
+      task: "Fă un tabel simplu: Materie | Ce am de repetat | 15 minute azi. Completează 2 materii.",
+      reflect: "Unde pierd cel mai mult timp și ce schimbare mică pot face?"
+    },
+    miercuri: {
+      quote: "„Nu trebuie să fii perfect. Trebuie să începi.”",
+      task: "Desenează un semafor: roșu (ce mă blochează), galben (ce încerc), verde (ce funcționează).",
+      reflect: "Ce înseamnă pentru mine „suficient de bine” azi?"
+    },
+    joi: {
+      quote: "„Disciplină înseamnă să alegi ce vrei cel mai mult, nu ce vrei acum.”",
+      task: "Scrie o promisiune scurtă: „Azi învăț ___ minute fără telefon.” Semnează.",
+      reflect: "Ce aleg azi: confortul de moment sau progresul?"
+    },
+    vineri: {
+      quote: "„Progres, nu perfecțiune.”",
+      task: "Scrie 5 lucruri pe care le-ai învățat săptămâna asta (oricât de mici).",
+      reflect: "Care e cea mai bună decizie de studiu pe care am luat-o săptămâna asta?"
+    },
+    sambata: {
+      quote: "„Odihna e parte din muncă.”",
+      task: "Fă o listă scurtă: 2 lucruri de repetat + 1 activitate de relaxare (fără vinovăție).",
+      reflect: "Cum arată pentru mine o pauză care chiar mă încarcă?"
+    },
+    duminica: {
+      quote: "„Pregătirea de azi e liniștea de mâine.”",
+      task: "Plan de 10 minute: orar pentru mâine + ghiozdan pregătit + 1 lecție revizuită rapid.",
+      reflect: "Ce vreau să simt la finalul săptămânii următoare?"
+    }
+  };
+
+  const surprisePool = [
+    { quote: "„Mic azi. Mai mare mâine.”", task: "Scrie o pagină: „Dacă nu mi-ar fi frică, aș…”.", reflect: "Care e frica mea reală și ce pas mic pot face?" },
+    { quote: "„Ai voie să o iei de la capăt.”", task: "Desenează o scară cu 5 trepte. Pune pe treapta 1 ce faci azi.", reflect: "Ce treaptă pot urca fără stres?" },
+    { quote: "„Concentrează-te pe proces.”", task: "Alege o materie și scrie: 1 concept + 1 exemplu + 1 întrebare pe care o ai.", reflect: "Ce întrebare bună pot pune azi?" }
+  ];
+
+  const quoteEl = document.getElementById("quote");
+  const taskEl = document.getElementById("task");
+  const reflectEl = document.getElementById("reflect");
+  const dayRow = document.getElementById("dayRow");
+  const surpriseBtn = document.getElementById("surpriseBtn");
+
+  function setActiveButton(dayKey){
+    [...dayRow.querySelectorAll(".day-btn")].forEach(b => {
+      b.classList.toggle("active", b.dataset.day === dayKey);
+    });
+  }
+
+  function showContent(item){
+    quoteEl.textContent = item.quote;
+    taskEl.textContent = item.task;
+    reflectEl.textContent = item.reflect;
+  }
+
+  dayRow.addEventListener("click", (e) => {
+    const btn = e.target.closest(".day-btn");
+    if(!btn) return;
+
+    const dayKey = btn.dataset.day;
+    setActiveButton(dayKey);
+    showContent(dayData[dayKey]);
+  });
+
+  surpriseBtn.addEventListener("click", () => {
+    setActiveButton(null);
+    const pick = surprisePool[Math.floor(Math.random() * surprisePool.length)];
+    showContent(pick);
+  });
+</script>
+<script>
+  const pagina = window.location.pathname.split("/").pop();
+
+  const numePagini = {
+    "index.html": "Acasă",
+    "teme.html": "Teme",
+    "gandul-zilei.html": "Gândul zilei",
+    "sfaturi.html": "Sfaturi"
+  };
+
+  const text = "Ești pe pagina: " + (numePagini[pagina] || "Acasă");
+  document.getElementById("paginaCurenta").textContent = text;
+
+  // anul automat
+  document.getElementById("anCurent").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
